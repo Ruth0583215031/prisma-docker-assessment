@@ -1,0 +1,24 @@
+# בס"ד
+services:
+  # שירות בסיס הנתונים 
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: game_db
+    ports:
+      - "5432:5432"
+
+  # שירות האפליקציה 
+  app:
+    build: .
+    environment:
+      #בתוך רשת הדוקר DBכתובת החיבור ל  
+      DATABASE_URL: "postgresql://user:password@db:5432/game_db?schema=public"
+    depends_on:
+      - db
+    #main הפקודה הקריטית: מבצעת מיגרציות ואז מריצה את ה
+    command: >
+      sh -c "npx prisma migrate dev --name init && node src/main.js"

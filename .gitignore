@@ -1,0 +1,9 @@
+node_modules
+
+.env
+
+# קבצי לוג של המערכת
+npm-debug.log*
+docker-debug.log*
+
+/generated/prisma
